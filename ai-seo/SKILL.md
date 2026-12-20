@@ -47,13 +47,25 @@ Checks marked `Needs raw HTML: yes` need the page's real HTML, not a summary.
 1. Fetch the homepage, `/robots.txt`, the sitemap (from robots.txt's `Sitemap:` line,
    else `/sitemap.xml`, else `/sitemap-index.xml`; follow sitemap indexes one
    level), and `/llms.txt`.
-2. Build the page sample, so it covers each **kind** of page, not just the first URLs:
-   - the homepage, then the about and contact pages if they exist;
-   - then 2–3 of each other page type you can tell apart by URL pattern
-     (`/blog/…`, `/docs/…`, `/products/…`, `/tags/…`, and so on);
-   - from the sitemap and the homepage's links, in the order they're listed;
-   - up to the page limit from step 1.
-3. **Repeatable scores:** if an earlier `ai-seo-report-<domain>-*.md` of the same
+2. Build the page sample the same way every time, so repeat audits check the same pages:
+   - **Candidates:** the sitemap's URLs in the order the sitemap lists them (same
+     host only, no duplicates). With no sitemap, the homepage's links in page order.
+   - **Always include** the homepage, then the about page and the contact page if
+     the homepage links to them. These don't count toward the limit.
+   - **Group** the other candidates by their first path segment (`/blog/…`,
+     `/paths/…`); a first segment that is a 4-digit year counts as one group, "posts".
+     Pages with a single segment (`/pricing/`) form one group, "top level".
+   - **Take round-robin:** the first URL of each group in the order the groups first
+     appear, then the second of each, and so on, until you reach the limit from
+     step 1 (10 for Quick, 50 for Full) or run out.
+   - List the final sample in the report under "Every check".
+3. **Sort each sampled page into one kind**, and use it to decide which checks apply:
+   - **homepage**, **about**, **contact**;
+   - **listing**: its main content is mostly links to other pages (blog index,
+     category, tag, archive, a hub of courses);
+   - **content page**: everything else (posts, guides, docs, course and product
+     pages). Checks that say "on each content page" are not applicable elsewhere.
+4. **Repeat audits:** if an earlier `ai-seo-report-<domain>-*.md` of the same
    depth is in the folder, reuse its page list (shown under "Every check") so the
    comparison is fair. Drop pages that now fail to load, and say so.
 

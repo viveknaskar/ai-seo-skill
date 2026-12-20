@@ -14,11 +14,11 @@ Scope: per page
 Weight: 3
 Effort: low
 Needs raw HTML: yes
-Test: On content pages, count h2/h3 headings phrased as the questions people search for ("How do I…", "What is…", "Why does…").
-Pass: Most how-to or explainer pages have at least two question headings.
-Partial: Some do.
-Fail: None do.
-Not applicable: The sample has no how-to or explainer pages.
+Test: On each content page, count h2/h3 headings phrased as questions people search for ("How do I…", "What is…", "Why does…", ending in "?").
+Pass: Two or more question headings.
+Partial: One question heading.
+Fail: None.
+Not applicable: Pages that aren't content pages (see SKILL.md).
 Why it matters: Snippets and AI answers match a searcher's question to a heading that asks it.
 Fix: Rephrase key section headings as the question the section answers.
 Source: https://developers.google.com/search/docs/appearance/featured-snippets
@@ -28,11 +28,11 @@ Scope: per page
 Weight: 5
 Effort: medium
 Needs raw HTML: no
-Test: For each question heading, read the first paragraph under it. Does it answer in about 40–60 words before going into detail?
-Pass: Most question headings are followed by a short, direct answer.
-Partial: Some are; others open with background.
-Fail: Answers are buried or missing.
-Not applicable: No question headings (see AEO-01).
+Test: On each content page, take every question heading (including a question h1) and read the first paragraph after it. Does that paragraph answer the question in about 60 words or fewer, before background or detail?
+Pass: Every question heading on the page is answered this way.
+Partial: At least half are.
+Fail: Fewer than half are.
+Not applicable: Content pages with no question headings, and pages that aren't content pages.
 Why it matters: Answer engines quote the short passage that answers the question. Lead with it.
 Fix: Put a two- or three-sentence answer first, then the detail.
 Source: https://developers.google.com/search/docs/appearance/featured-snippets
@@ -42,11 +42,11 @@ Scope: per page
 Weight: 2
 Effort: low
 Needs raw HTML: no
-Test: On pages about a concept or tool, check whether the first paragraph says what it is in one or two sentences.
-Pass: Yes on most such pages.
-Partial: On some.
-Fail: The topic is never plainly defined.
-Not applicable: No concept or tool pages in the sample.
+Test: On each content page, find the page's main subject (from its h1 or title). Check whether the first two paragraphs say plainly what that subject is or what the page will answer, in one or two sentences.
+Pass: Yes, in the first paragraph.
+Partial: Only in the second paragraph, or only indirectly.
+Fail: Neither paragraph says it.
+Not applicable: Pages that aren't content pages (see SKILL.md).
 Why it matters: "What is X" questions are answered from a clear early definition.
 Fix: Open with "X is…" in plain words.
 Source: https://developers.google.com/search/docs/appearance/featured-snippets
@@ -56,11 +56,11 @@ Scope: per page
 Weight: 3
 Effort: low
 Needs raw HTML: yes
-Test: Where the page describes a process or compares options, check for `<ol>`/`<ul>` and `<table>` rather than long paragraphs.
-Pass: Processes use lists and comparisons use tables.
-Partial: Mixed.
-Fail: Steps and comparisons are buried in paragraphs.
-Not applicable: No processes or comparisons on the page.
+Test: On each content page, find any steps (a process done in order) or comparisons (several options measured on the same points). Check whether steps are in `<ol>`/`<ul>` and comparisons in `<table>`.
+Pass: All of them are.
+Partial: Some are; or steps are written as numbered headings ("1. …" as h3s) instead of a list.
+Fail: Steps and comparisons are only in paragraphs.
+Not applicable: Content pages with no steps or comparisons, and pages that aren't content pages.
 Why it matters: List and table snippets are taken directly from list and table markup.
 Fix: Turn steps into numbered lists and side-by-side comparisons into tables.
 Source: https://developers.google.com/search/docs/appearance/featured-snippets
@@ -70,11 +70,11 @@ Scope: per page
 Weight: 2
 Effort: low
 Needs raw HTML: yes
-Test: On article-type pages, look for Article, BlogPosting or NewsArticle JSON-LD with headline, author, datePublished and image.
+Test: On each content page, look for Article, BlogPosting, NewsArticle or TechArticle JSON-LD with headline, author, datePublished and image.
 Pass: Present with all four.
 Partial: Present but incomplete.
 Fail: Missing.
-Not applicable: No article-type pages in the sample.
+Not applicable: Pages that aren't content pages (see SKILL.md).
 Why it matters: It tells search and AI systems exactly what the page is, who wrote it and when.
 Fix: Add Article JSON-LD to the article layout.
 Source: https://developers.google.com/search/docs/appearance/structured-data/article
@@ -111,10 +111,11 @@ Scope: per page
 Weight: 2
 Effort: medium
 Needs raw HTML: no
-Test: Read the opening section of sampled content pages. Note sentences longer than ~30 words and unexplained jargon.
-Pass: Mostly short sentences, jargon explained.
-Partial: Some long or dense passages.
-Fail: Mostly long, dense sentences.
+Test: On each content page, read the first three paragraphs. Count sentences over 30 words, and technical terms used without any explanation.
+Pass: At most one long sentence and no unexplained terms.
+Partial: Two or three long sentences, or one unexplained term.
+Fail: More than that.
+Not applicable: Pages that aren't content pages (see SKILL.md).
 Why it matters: Voice assistants and answer boxes read out or quote short passages; plain sentences survive that.
 Fix: Split long sentences and explain terms the first time they appear.
 Source: https://developers.google.com/search/docs/fundamentals/creating-helpful-content

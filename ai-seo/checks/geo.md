@@ -98,11 +98,11 @@ Scope: per page
 Weight: 3
 Effort: medium
 Needs raw HTML: yes
-Test: On article-type pages, look for a visible byline and an author link or author markup (`author` in Article JSON-LD).
-Pass: Articles show a named author who links to an author or about page.
+Test: On each content page, look for a visible byline and an author link or author markup (`author` in Article JSON-LD).
+Pass: A named author who links to an author or about page, or has author markup.
 Partial: A name only, with no link or markup.
 Fail: No author shown.
-Not applicable: No article-type pages in the sample.
+Not applicable: Pages that aren't content pages (see SKILL.md).
 Why it matters: Clear authorship is part of how people and systems judge whether content is trustworthy enough to quote.
 Fix: Add bylines that link to an author page, and `author` in Article markup.
 Source: https://developers.google.com/search/docs/fundamentals/creating-helpful-content
@@ -112,11 +112,11 @@ Scope: per page
 Weight: 2
 Effort: low
 Needs raw HTML: yes
-Test: On article-type pages, look for visible dates and datePublished/dateModified in markup.
+Test: On each content page, look for a visible date and datePublished/dateModified in markup.
 Pass: Visible date and matching markup.
 Partial: Only one of the two.
 Fail: No date.
-Not applicable: No article-type pages in the sample.
+Not applicable: Pages that aren't content pages (see SKILL.md).
 Why it matters: AI answers favour current sources, and dates show freshness.
 Fix: Show the published date (and updated date when it changes) and add them to Article markup.
 Source: https://developers.google.com/search/docs/appearance/publication-dates
@@ -126,10 +126,11 @@ Scope: per page
 Weight: 3
 Effort: high
 Needs raw HTML: no
-Test: Read the main content of sampled content pages. Look for concrete numbers, names, versions, steps and examples, and for links to sources.
-Pass: Most content pages make specific claims and link sources where facts come from elsewhere.
-Partial: Some do; others stay general.
-Fail: Content is mostly generic statements.
+Test: On each content page, read the main content. Count concrete details (numbers, named tools or people, versions, dates, worked examples) and links to outside sources.
+Pass: Five or more concrete details and at least one source link.
+Partial: Five or more concrete details but no source links, or two to four details.
+Fail: One or none.
+Not applicable: Pages that aren't content pages (see SKILL.md).
 Why it matters: AI answers quote passages that state something specific; vague text gives them nothing to cite.
 Fix: Add the concrete detail: figures, version numbers, real examples, and links to where facts came from.
 Source: https://developers.google.com/search/docs/fundamentals/creating-helpful-content
@@ -139,10 +140,11 @@ Scope: per page
 Weight: 2
 Effort: medium
 Needs raw HTML: no
-Test: Check whether sections under each h2 make sense when read alone: they name their subject instead of relying on "this" or "as above".
-Pass: Most sections stand alone.
-Partial: Some do.
-Fail: Sections only make sense read top to bottom.
+Test: On each content page, read the first sentence under each h2. Does it name its subject, rather than leaning on "this", "it" or "as above" for something outside the section?
+Pass: Every h2 section does.
+Partial: At least half do.
+Fail: Fewer than half do.
+Not applicable: Content pages with no h2s, and pages that aren't content pages.
 Why it matters: AI systems lift single passages; a passage that names its subject can be quoted accurately.
 Fix: Open each section with a sentence that states its point and names the subject.
 Source: https://developers.google.com/search/docs/appearance/ai-features
