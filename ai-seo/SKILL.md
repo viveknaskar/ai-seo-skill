@@ -61,8 +61,9 @@ Checks marked `Needs raw HTML: yes` need the page's real HTML, not a summary.
    - List the final sample in the report under "Every check".
 3. **Sort each sampled page into one kind**, and use it to decide which checks apply:
    - **homepage**, **about**, **contact**;
-   - **listing**: its main content is mostly links to other pages (blog index,
-     category, tag, archive, a hub of courses);
+   - **listing**: its main content is mostly links or cards that lead to other pages,
+     on or off the site (blog index, category, tag, archive, a hub of courses, a list
+     of recommended products), including page 2, 3 and so on of such a list;
    - **content page**: everything else (posts, guides, docs, course and product
      pages). Checks that say "on each content page" are not applicable elsewhere.
 4. **Repeat audits:** if an earlier `ai-seo-report-<domain>-*.md` of the same
@@ -70,6 +71,11 @@ Checks marked `Needs raw HTML: yes` need the page's real HTML, not a summary.
    comparison is fair. Drop pages that now fail to load, and say so.
 
 ## 4. Run the checks
+
+**Main content** means the page's own text. Leave out navigation, header, footer,
+sidebars, cookie banners, comments, author boxes, and "related", "recommended" or
+"latest" article blocks: their headings, paragraphs and images don't count for any
+check. Where a check says "roughly", use the range it gives; never invent your own.
 
 Open the three files in `checks/`. Run every check in order. For a `per page` check,
 run it on every sampled page; for a `site` check, once. Record for each:

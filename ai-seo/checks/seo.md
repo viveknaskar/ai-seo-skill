@@ -86,8 +86,8 @@ Weight: 5
 Effort: low
 Needs raw HTML: yes
 Test: Read each page's `<title>`. Compare titles across sampled pages.
-Pass: Every page has a title that describes it, is unique among sampled pages, and is roughly 30–65 characters.
-Partial: Titles exist but some are duplicated, generic ("Home"), or far outside that length.
+Pass: Every page has a title that describes it, is unique among sampled pages, and is 30–65 characters (20–75 is close enough).
+Partial: Titles exist but some are duplicated, generic ("Home"), or shorter than 20 or longer than 75 characters.
 Fail: Any sampled page has no title or an empty one.
 Why it matters: The title is the main headline in search results and a strong clue to what the page is about.
 Fix: Write a specific title per page: the topic first, then the site name.
@@ -99,8 +99,8 @@ Weight: 2
 Effort: low
 Needs raw HTML: yes
 Test: Read each page's `<meta name="description">`.
-Pass: Every page has a unique description that summarises it, roughly 70–160 characters.
-Partial: Descriptions exist but some are duplicated or far outside that length.
+Pass: Every page has a unique description that summarises it, 70–160 characters (60–170 is close enough).
+Partial: Descriptions exist but some are duplicated, or shorter than 60 or longer than 170 characters.
 Fail: Most sampled pages have no description.
 Why it matters: Search engines often use it as the snippet under the title, which affects clicks.
 Fix: Write a one- or two-sentence summary per page.
@@ -124,7 +124,7 @@ Scope: per page
 Weight: 2
 Effort: medium
 Needs raw HTML: yes
-Test: Count content `<img>` elements and how many have meaningful alt text (decorative images may use alt="").
+Test: Count content `<img>` elements and how many have meaningful alt text. An image with `alt=""` counts as decorative (left out of the count) only if it has `role="presentation"` or `aria-hidden="true"`, or it is a thumbnail or product picture inside a card or link whose text already names it. Any other image with `alt=""`, such as a photo in an article, counts as missing alt text.
 Pass: At least 90% of content images have meaningful alt text.
 Partial: 50–89% do.
 Fail: Under 50% do.
@@ -188,7 +188,7 @@ Scope: site
 Weight: 2
 Effort: medium
 Needs raw HTML: yes
-Test: For pages sampled from the sitemap, check whether the homepage or another sampled page links to them.
+Test: For pages sampled from the sitemap, check whether the homepage or another sampled page links to them. For a page that isn't, if the main navigation links to a hub on its parent path (for example `/interview-prep/` for `/interview-prep/java/`), fetch that hub once and count its links.
 Pass: Every sampled sitemap page is linked from at least one other sampled page or the main navigation.
 Partial: A few aren't.
 Fail: Most sitemap pages aren't linked from anywhere you sampled.

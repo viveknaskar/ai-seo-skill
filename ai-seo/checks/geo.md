@@ -144,7 +144,7 @@ Test: On each content page, read the first sentence under each h2. Does it name 
 Pass: Every h2 section does.
 Partial: At least half do.
 Fail: Fewer than half do.
-Not applicable: Content pages with no h2s, and pages that aren't content pages.
+Not applicable: Content pages with no h2s in the main content, and pages that aren't content pages.
 Why it matters: AI systems lift single passages; a passage that names its subject can be quoted accurately.
 Fix: Open each section with a sentence that states its point and names the subject.
 Source: https://developers.google.com/search/docs/appearance/ai-features

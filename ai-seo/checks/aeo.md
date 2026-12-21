@@ -14,7 +14,7 @@ Scope: per page
 Weight: 3
 Effort: low
 Needs raw HTML: yes
-Test: On each content page, count h2/h3 headings phrased as questions people search for ("How do I…", "What is…", "Why does…", ending in "?").
+Test: On each content page, count h2/h3 headings that start with a question word (How, What, Why, When, Where, Which, Who, Can, Do, Does, Is, Are, Should). A heading that only ends in "?" doesn't count ("Your Developer Story?").
 Pass: Two or more question headings.
 Partial: One question heading.
 Fail: None.
@@ -28,7 +28,7 @@ Scope: per page
 Weight: 5
 Effort: medium
 Needs raw HTML: no
-Test: On each content page, take every question heading (including a question h1) and read the first paragraph after it. Does that paragraph answer the question in about 60 words or fewer, before background or detail?
+Test: On each content page, take every question heading (as defined in AEO-01, including an h1 that starts with a question word) and read the first paragraph after it. Does that paragraph answer the question in about 60 words or fewer, before background or detail?
 Pass: Every question heading on the page is answered this way.
 Partial: At least half are.
 Fail: Fewer than half are.
@@ -58,8 +58,8 @@ Effort: low
 Needs raw HTML: yes
 Test: On each content page, find any steps (a process done in order) or comparisons (several options measured on the same points). Check whether steps are in `<ol>`/`<ul>` and comparisons in `<table>`.
 Pass: All of them are.
-Partial: Some are; or steps are written as numbered headings ("1. …" as h3s) instead of a list.
-Fail: Steps and comparisons are only in paragraphs.
+Partial: Some are; or steps are written as numbered headings ("1. …" as h3s) instead of a list; or a comparison is written as bullets or repeated headed sections instead of a table.
+Fail: Steps and comparisons are only in plain paragraphs.
 Not applicable: Content pages with no steps or comparisons, and pages that aren't content pages.
 Why it matters: List and table snippets are taken directly from list and table markup.
 Fix: Turn steps into numbered lists and side-by-side comparisons into tables.
