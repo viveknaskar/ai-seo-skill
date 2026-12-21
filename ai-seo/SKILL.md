@@ -78,7 +78,7 @@ run it on every sampled page; for a `site` check, once. Record for each:
   check's own Pass / Partial / Fail / Not applicable rules exactly;
 - the evidence: the page and what you saw (a short quote of the tag or text).
 
-Judgement checks (specific facts, plain sentences, standalone sections) still use
+Judgement checks (specific facts, direct answers, standalone sections) still use
 the check's rule: read the main content of each page and decide against that rule.
 
 ## 5. Score and write the report

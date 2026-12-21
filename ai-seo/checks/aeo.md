@@ -106,16 +106,16 @@ Why it matters: Short visible Q&A pairs are easy for answer engines and voice as
 Fix: Add a short FAQ to the pages people ask about, using real questions.
 Source: https://developers.google.com/search/docs/appearance/featured-snippets
 
-### AEO-08 · Short, plain sentences
+### AEO-08 · Short sentences up front
 Scope: per page
 Weight: 2
 Effort: medium
 Needs raw HTML: no
-Test: On each content page, read the first three paragraphs. Count sentences over 30 words, and technical terms used without any explanation.
-Pass: At most one long sentence and no unexplained terms.
-Partial: Two or three long sentences, or one unexplained term.
-Fail: More than that.
+Test: On each content page, take the first three paragraphs of the main content. Count the words in each sentence (split on . ? ! followed by a space; ignore code blocks).
+Pass: No sentence over 30 words.
+Partial: One or two sentences over 30 words.
+Fail: Three or more sentences over 30 words.
 Not applicable: Pages that aren't content pages (see SKILL.md).
-Why it matters: Voice assistants and answer boxes read out or quote short passages; plain sentences survive that.
-Fix: Split long sentences and explain terms the first time they appear.
+Why it matters: Voice assistants and answer boxes read out or quote short passages; short sentences survive that.
+Fix: Split long sentences. While you're there, explain any technical term the first time it appears (this isn't scored, because which terms need explaining depends on the reader).
 Source: https://developers.google.com/search/docs/fundamentals/creating-helpful-content
