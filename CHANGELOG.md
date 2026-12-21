@@ -7,4 +7,3 @@
 - Tightened page sampling and content-page rules so repeat audits score the same.
 - Reworded AEO-08 to a countable rule: no sentence over 30 words in the first three paragraphs.
 - Wrote the README and added an example report in `examples/`.
-- Added GitHub Actions: tests on every push and pull request, and a release workflow that zips the skill when a `v*` tag is pushed.
