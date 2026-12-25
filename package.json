@@ -4,7 +4,7 @@
   "description": "Dev checks for the ai-seo skill. Not needed to use the skill.",
   "type": "module",
   "scripts": {
-    "test": "node --test \"scripts/*.test.mjs\"",
+    "test": "node --test \"scripts/*.test.mjs\" \"eval/*.test.mjs\"",
     "check": "node scripts/check-catalogue.mjs"
   },
   "license": "MIT"
