@@ -16,7 +16,7 @@ export const COVERED = ["SEO-01", "SEO-02", "SEO-03", "SEO-04", "SEO-05", "SEO-0
 
 export async function runChecks(ctx) {
   const out = [];
-  const { origin, pages, d, skipped = [] } = ctx;
+  const { origin, pages, d, skipped = [], candidateCount = skipped.length } = ctx;
   const isHome = (p) => strip(p.url) === strip(origin + "/");
 
   out.push(per("SEO-01", page(ctx, (p) => (p.res.status !== 200 ? "fail" : p.res.hops > 1 ? "partial" : "pass")), "final status and redirect hops"));
@@ -30,10 +30,11 @@ export async function runChecks(ctx) {
   else {
     const blocked = [];
     for (const bot of ["Googlebot", "Bingbot", "*"]) for (const p of pages) if (!allowed(d.robots, bot, pathOf(p.url))) blocked.push(`${bot}:${pathOf(p.url)}`);
-    const nonKey = /^\/(login|log-in|signin|sign-in|admin|wp-admin|cart|checkout|search|account|my-account|api)(\/|$)/i;
-    const keySkipped = skipped.filter((u) => !nonKey.test(pathOf(u)));
-    const result = blocked.length || (keySkipped.length && keySkipped.length > skipped.length / 2) ? "fail" : keySkipped.length ? "partial" : "pass";
-    out.push(site("SEO-03", result, blocked.length ? `blocked ${blocked.slice(0, 3).join(", ")}` : `${keySkipped.length} of ${skipped.length} skipped candidates are key pages (CSS/JS folders not checked)`));
+    const expected = /^\/(login|signin|admin|wp-admin|cart|checkout|search|account|api)/i;
+    const counted = skipped.filter((u) => !expected.test(pathOf(u)));
+    const homeBlocked = ["Googlebot", "Bingbot", "*"].some((bot) => !allowed(d.robots, bot, "/"));
+    const result = homeBlocked || blocked.length || (counted.length && counted.length >= candidateCount / 2) ? "fail" : counted.length ? "partial" : "pass";
+    out.push(site("SEO-03", result, blocked.length ? `blocked ${blocked.slice(0, 3).join(", ")}` : `${counted.length} of ${candidateCount} candidates disallowed and not on the expected list (CSS/JS folders not checked)`));
   }
 
   const inMap = new Set(d.sitemapPageUrls.map(strip));
@@ -122,7 +123,12 @@ export async function runChecks(ctx) {
 
   const homeLinks = H.links(pages[0]?.html ?? "", origin + "/");
   const find = (re) => homeLinks.find((u) => new URL(u).host === host && re.test(new URL(u).pathname));
-  const about = find(/^\/(about|about-me|about-us)(\.html?)?\/?$/i), contact = find(/^\/(contact|contact-us)\/?$/i);
+  const about = find(/^\/(about|about-me|about-us)(\.html?)?\/?$/i);
+  let contact = find(/^\/(contact|contact-us|get-in-touch)\/?$/i);
+  if (!contact) {
+    const sup = find(/^\/(support|help)(\.html?)?\/?$/i);
+    if (sup) { const r = await get(sup); if (/href\s*=\s*["']tel:|<form\b/i.test(r.body) || /[\w.+-]+@[\w-]+\.[\w.-]+|\+?\d[\d\s().-]{7,}\d/.test(H.visibleText(r.body))) contact = sup; }
+  }
   const everywhere = (u) => u && pages.every((p) => H.links(p.html, p.res.finalUrl).some((l) => strip(l) === strip(u)));
   const exist = [about, contact].filter(Boolean).length;
   out.push(site("GEO-11", exist === 2 && everywhere(about) && everywhere(contact) ? "pass" : exist === 0 ? "fail" : "partial", `about: ${about ?? "none"}; contact: ${contact ?? "none"}`));

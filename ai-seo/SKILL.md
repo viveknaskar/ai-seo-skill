@@ -51,7 +51,7 @@ Checks marked `Needs raw HTML: yes` need the page's real HTML, not a summary.
    - **Candidates:** the sitemap's URLs in the order the sitemap lists them (same
      host only, no duplicates). With no sitemap, the homepage's links in page order.
    - **Skipped candidates:** drop candidates that robots.txt disallows for `*`, but
-     keep that list: SEO-03 tests it.
+     keep that list and the total number of candidates: SEO-03 uses both.
    - **Always include** the homepage, then the about page and the contact page if
      the homepage links to them. These don't count toward the limit.
    - **Group** the other candidates by their first path segment (`/blog/…`,

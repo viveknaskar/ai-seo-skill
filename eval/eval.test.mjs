@@ -71,7 +71,7 @@ test("ground truth finds the planted defects and passes the good checks", async 
     assert.equal(t.skippedByRobots, 1, "/private/x/ is disallowed, so SKILL.md says to skip it");
     assert.equal(categoryOf(by["SEO-01"]), "pass");
     assert.equal(by["SEO-02"].result, "fail", "http origin with no redirect");
-    assert.equal(by["SEO-03"].result, "fail", "the only skipped candidate (/private/x/) is a disallowed key page, so most skipped candidates are blocked");
+    assert.equal(by["SEO-03"].result, "partial", "one disallowed candidate (/private/x/) is not on the expected list, and it is under half of all candidates");
     assert.equal(by["SEO-04"].result, "pass");
     assert.equal(pages("SEO-05")["/docs/guide/"], "fail");
     assert.equal(pages("SEO-05")["/"], "pass");

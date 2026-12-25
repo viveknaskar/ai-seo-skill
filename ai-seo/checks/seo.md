@@ -34,10 +34,10 @@ Scope: site
 Weight: 5
 Effort: low
 Needs raw HTML: no
-Test: Fetch /robots.txt. Check the rules for Googlebot, Bingbot and `*` against the homepage, the sampled pages and the skipped candidates (the sitemap or homepage URLs that sampling dropped because robots.txt disallows them). Paths for login, admin, cart, checkout, search, account or API don't count as key pages.
-Pass: The file exists (or is a clean 404) and no rule blocks the homepage, a sampled page, or a skipped candidate that is a key page.
-Partial: The homepage and sampled pages are allowed, but some skipped candidates are key pages (a public blog, docs, product or course section), or CSS or JS folders the pages need are blocked.
-Fail: The homepage or a sampled page is disallowed, more than half of the skipped candidates are key pages, or robots.txt returns 5xx.
+Test: Fetch /robots.txt. Check the rules for Googlebot, Bingbot and `*` against the homepage and the sampled pages. Then count the skipped candidates (the sitemap or homepage URLs that sampling dropped because robots.txt disallows them). Skipped candidates whose path starts with /login, /signin, /admin, /wp-admin, /cart, /checkout, /search, /account or /api are expected and don't count. Count everything else, whatever it is.
+Pass: The file exists (or is a clean 404), the homepage is allowed, and no skipped candidates count.
+Partial: The homepage is allowed, but one or more skipped candidates count (fewer than half of all candidates), or CSS or JS folders the pages need are blocked.
+Fail: The homepage is disallowed, half or more of all candidates are disallowed, or robots.txt returns 5xx.
 Why it matters: A blocked page can't be crawled, so its content can't rank.
 Fix: Remove the Disallow rules that cover public pages and their CSS/JS.
 Source: https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec

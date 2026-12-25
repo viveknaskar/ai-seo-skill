@@ -154,7 +154,7 @@ Scope: site
 Weight: 2
 Effort: low
 Needs raw HTML: no
-Test: Look for an about page and a contact page or contact details linked from the navigation or footer.
+Test: Look for an about page and a contact page linked from the navigation or footer. A contact page is a page named contact ("Contact", "Contact us", "Get in touch"), or a support or help page that shows an email address, a phone number or a contact form. A mailto link alone doesn't count.
 Pass: Both exist and are linked site-wide.
 Partial: One exists, or they exist but aren't linked.
 Fail: Neither exists.

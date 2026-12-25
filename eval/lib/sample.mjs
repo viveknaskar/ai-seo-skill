@@ -57,5 +57,5 @@ export function buildSample(origin, d, limit, isAllowed = () => true) {
     }
     if (!any) break;
   }
-  return { sample: [...always, ...picked], skippedByRobots, skipped, about, contact, groups: Object.fromEntries([...groups].map(([k, v]) => [k, v.length])) };
+  return { sample: [...always, ...picked], skippedByRobots, skipped, candidateCount: before, about, contact, groups: Object.fromEntries([...groups].map(([k, v]) => [k, v.length])) };
 }

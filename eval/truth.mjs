@@ -16,11 +16,11 @@ export async function runTruth(site, { limit = 10 } = {}) {
   const pathOfUrl = (u) => { const x = new URL(u); return x.pathname + x.search; };
   const s = buildSample(origin, d, limit, (u) => allowed(d.robots, "*", pathOfUrl(u)));
   const pages = await pool(s.sample, async (url) => { const res = await get(url); return { url, res, html: res.body }; });
-  const checks = await runChecks({ origin, d, pages, skipped: s.skipped });
+  const checks = await runChecks({ origin, d, pages, skipped: s.skipped, candidateCount: s.candidateCount });
   const cat = loadCatalogue();
   const withMeta = checks.map((c) => ({ ...c, ...cat.find((x) => x.id === c.id) }));
   const scores = scoreChecks(withMeta);
-  return { site: origin, date: new Date().toISOString().slice(0, 10), limit, sample: s.sample, skippedByRobots: s.skippedByRobots, skipped: s.skipped, groups: s.groups, covered: COVERED, checks: withMeta, scores };
+  return { site: origin, date: new Date().toISOString().slice(0, 10), limit, sample: s.sample, skippedByRobots: s.skippedByRobots, skipped: s.skipped, candidateCount: s.candidateCount, groups: s.groups, covered: COVERED, checks: withMeta, scores };
 }
 
 export function scoreChecks(checks) {
