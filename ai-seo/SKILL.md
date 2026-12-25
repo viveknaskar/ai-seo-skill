@@ -50,6 +50,8 @@ Checks marked `Needs raw HTML: yes` need the page's real HTML, not a summary.
 2. Build the page sample the same way every time, so repeat audits check the same pages:
    - **Candidates:** the sitemap's URLs in the order the sitemap lists them (same
      host only, no duplicates). With no sitemap, the homepage's links in page order.
+   - **Skipped candidates:** drop candidates that robots.txt disallows for `*`, but
+     keep that list: SEO-03 tests it.
    - **Always include** the homepage, then the about page and the contact page if
      the homepage links to them. These don't count toward the limit.
    - **Group** the other candidates by their first path segment (`/blog/…`,
@@ -90,7 +92,9 @@ the check's rule: read the main content of each page and decide against that rul
 ## 5. Score and write the report
 
 1. Score each area with `scoring.md`, and rank the fixes with its formula.
-2. Fill in `report-template.md`. Make every "Why", "Where" and "How" specific to this
+2. Fill in `report-template.md`. Write every check name exactly as
+   `SEO-01 · Pages load without errors` (ID, a middle dot, the name from the check
+   file) in the summary and in the "Every check" table. Make every "Why", "Where" and "How" specific to this
    site: name the pages, quote what's wrong, say what to write instead.
 3. Save it as `ai-seo-report-<domain>-<YYYY-MM-DD>.md` in the current folder (add
    `-2`, `-3` if the name is taken). Where there's no folder to save into, create the

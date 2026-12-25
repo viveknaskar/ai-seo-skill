@@ -34,10 +34,10 @@ Scope: site
 Weight: 5
 Effort: low
 Needs raw HTML: no
-Test: Fetch /robots.txt. Check the rules for Googlebot, Bingbot and `*` against the homepage and sampled pages.
-Pass: The file exists (or is a clean 404) and no rule blocks the homepage or sampled pages for those crawlers.
-Partial: Key pages are allowed, but CSS or JS folders the pages need are blocked.
-Fail: The homepage or sampled pages are disallowed, or robots.txt returns 5xx.
+Test: Fetch /robots.txt. Check the rules for Googlebot, Bingbot and `*` against the homepage, the sampled pages and the skipped candidates (the sitemap or homepage URLs that sampling dropped because robots.txt disallows them). Paths for login, admin, cart, checkout, search, account or API don't count as key pages.
+Pass: The file exists (or is a clean 404) and no rule blocks the homepage, a sampled page, or a skipped candidate that is a key page.
+Partial: The homepage and sampled pages are allowed, but some skipped candidates are key pages (a public blog, docs, product or course section), or CSS or JS folders the pages need are blocked.
+Fail: The homepage or a sampled page is disallowed, more than half of the skipped candidates are key pages, or robots.txt returns 5xx.
 Why it matters: A blocked page can't be crawled, so its content can't rank.
 Fix: Remove the Disallow rules that cover public pages and their CSS/JS.
 Source: https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec
@@ -175,7 +175,7 @@ Scope: site
 Weight: 3
 Effort: medium
 Needs raw HTML: yes
-Test: Collect internal links from the sampled pages and request up to 30 unique ones (HEAD, or GET if HEAD fails).
+Test: Collect internal links (same host, pages only, not images, CSS, JS, PDFs or feeds) from the sampled pages, taking pages in sample order and links in page order, and ignoring fragments and trailing slashes when removing duplicates. Request the first 30 (HEAD, or GET if HEAD fails). A request that gets no response counts as broken. N/A when the sample has no internal links.
 Pass: None return 4xx or 5xx.
 Partial: One or two broken.
 Fail: Three or more broken.
